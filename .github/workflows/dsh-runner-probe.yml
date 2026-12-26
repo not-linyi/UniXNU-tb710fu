@@ -1,0 +1,19 @@
+name: DSH runner probe
+on:
+  workflow_dispatch:
+jobs:
+  macos26:
+    runs-on: macos-26
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers; uname -m; xcodebuild -version; echo DSH_MACOS26_OK
+  macoslatest:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers; uname -m; xcodebuild -version; echo DSH_MACOSLATEST_OK
+  ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: uname -a; echo DSH_UBUNTU_OK
